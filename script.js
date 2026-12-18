@@ -13,8 +13,7 @@ const CUSTOM_PRODUCT_TYPES = {
     { value: "anillo", label: "Anillo" }
   ],
   silver: [
-    { value: "cadena", label: "Cadena de plata ley 925" },
-    { value: "anillo", label: "Anillo de plata ley 925 · referencia" }
+    { value: "cadena", label: "Cadena de plata ley 925" }
   ]
 };
 
@@ -186,12 +185,13 @@ const products = [
     line: "silver",
     category: "anillos",
     name: "Anillo SILVER · Referencia 01",
-    description: "Referencia visual de un anillo para consultar en AKMI SILVER. Talla, características, precio y disponibilidad se confirman con AKMI; esta ficha no confirma existencia ni pedido.",
+    description: "Referencia de diseño para la próxima colección de anillos AKMI SILVER. Próximamente disponible.",
     price: null,
     material: "Plata ley 925",
     finish: "Por confirmar según referencia",
     options: "Diseño y características por consultar",
     sizes: "Talla por confirmar",
+    comingSoon: true,
     image: "",
     images: [],
     video: ""
@@ -201,12 +201,13 @@ const products = [
     line: "silver",
     category: "anillos",
     name: "Anillo SILVER · Referencia 02",
-    description: "Referencia visual de un anillo para consultar en AKMI SILVER. Talla, características, precio y disponibilidad se confirman con AKMI; esta ficha no confirma existencia ni pedido.",
+    description: "Referencia de diseño para la próxima colección de anillos AKMI SILVER. Próximamente disponible.",
     price: null,
     material: "Plata ley 925",
     finish: "Por confirmar según referencia",
     options: "Diseño y características por consultar",
     sizes: "Talla por confirmar",
+    comingSoon: true,
     image: "",
     images: [],
     video: ""
@@ -216,12 +217,13 @@ const products = [
     line: "silver",
     category: "anillos",
     name: "Anillo SILVER · Referencia 03",
-    description: "Referencia visual de un anillo para consultar en AKMI SILVER. Talla, características, precio y disponibilidad se confirman con AKMI; esta ficha no confirma existencia ni pedido.",
+    description: "Referencia de diseño para la próxima colección de anillos AKMI SILVER. Próximamente disponible.",
     price: null,
     material: "Plata ley 925",
     finish: "Por confirmar según referencia",
     options: "Diseño y características por consultar",
     sizes: "Talla por confirmar",
+    comingSoon: true,
     image: "",
     images: [],
     video: ""
@@ -320,6 +322,13 @@ function showNotice(message) {
 function productVisual(product, detail) {
   const className = product.line === "silver" ? "silver-visual" : "";
   const containerClass = detail ? "product-visual" : "product-card-visual";
+  if (product.comingSoon) {
+    return `<div class="${containerClass} ${className} silver-coming-soon-visual">
+      <span class="silver-coming-soon-brand">AKMI SILVER</span>
+      <strong>ANILLOS DE PLATA</strong>
+      <small>PRÓXIMAMENTE DISPONIBLE</small>
+    </div>`;
+  }
   const image = product.image || (product.images && product.images[0]);
   if (image) {
     return `<div class="${containerClass} ${className}">
@@ -340,26 +349,30 @@ function renderProducts(line, category, targetSelector) {
   );
   container.innerHTML = filtered.map(product => {
     const itemKind = product.category === "anillos" ? "Anillo" : "Manilla";
+    const isComingSoon = Boolean(product.comingSoon);
     const ariaNoun = line === "silver"
       ? product.category === "anillos" ? "referencia de anillo" : "cadena"
       : product.category === "anillos" ? "anillo" : "manilla";
     const itemLabel = line === "silver"
-      ? product.category === "anillos" ? "Referencia de anillo · plata ley 925" : "Cadena · plata ley 925"
+      ? product.category === "anillos"
+        ? isComingSoon ? "Anillo SILVER · próximamente" : "Referencia de anillo · plata ley 925"
+        : "Cadena · plata ley 925"
       : product.visualLabel || `${itemKind} ${product.category === "anillos" ? "elaborado" : "elaborada"} por AKMI · oro laminado`;
     const actionLabel = line === "silver"
       ? product.category === "anillos" ? "Ver anillo ↗" : "Ver cadena ↗"
       : product.category === "anillos" ? "Ver anillo ↗" : "Ver manilla ↗";
     return `
-      <article class="product-card" data-product-id="${escapeHTML(product.id)}"
-        tabindex="0" role="button" aria-label="Ver ${ariaNoun} ${escapeHTML(product.name)}">
+      <article class="product-card${isComingSoon ? " product-card-coming-soon" : ""}"
+        ${isComingSoon ? "" : `data-product-id="${escapeHTML(product.id)}" tabindex="0" role="button" aria-label="Ver ${ariaNoun} ${escapeHTML(product.name)}"`}>
         ${productVisual(product, false)}
         <div class="product-card-info">
           <span class="product-category">${escapeHTML(itemLabel)}</span>
           <h3>${escapeHTML(product.name)}</h3>
           <p>${escapeHTML(product.description)}</p>
           <div class="product-card-bottom">
-            <span>${formatPrice(product.price)}</span>
-            <span>${actionLabel}</span>
+            ${isComingSoon
+              ? '<span class="coming-soon-label">PRÓXIMAMENTE DISPONIBLE</span>'
+              : `<span>${formatPrice(product.price)}</span><span>${actionLabel}</span>`}
           </div>
         </div>
       </article>
@@ -377,6 +390,10 @@ function openProduct(productId) {
   const product = products.find(item => item.id === productId);
   if (!product) {
     showNotice("No se encontró este producto.");
+    return;
+  }
+  if (product.comingSoon) {
+    showNotice("Los anillos de plata estarán próximamente disponibles.");
     return;
   }
   selectedProduct = product;
@@ -441,7 +458,7 @@ function renderRequestProductTypes(collection) {
   $("#productTypeHint").textContent = collection === "golden"
     ? "GOLDEN utiliza exclusivamente balines diamantados; los dijes y las personalizaciones se confirman según cada diseño."
     : collection === "silver"
-      ? "SILVER incluye cadenas y anillos de plata ley 925. Tallas, características y disponibilidad se confirman según cada diseño."
+      ? "Las cadenas SILVER están en el catálogo. Los anillos de plata estarán próximamente disponibles."
       : "Las opciones se mostrarán según la colección seleccionada.";
   chosenRequestDesign = "";
   clearGoldenCustomization();
@@ -455,7 +472,7 @@ function renderRequestDesigns() {
   const container = $("#requestDesigns");
   const category = type === "manilla" ? "manillas" : type === "anillo" ? "anillos" : "cadenas";
   const matchingProducts = products.filter(product =>
-    product.line === collection && product.category === category
+    product.line === collection && product.category === category && !product.comingSoon
   );
   const options = matchingProducts.map(product => ({
     value: product.id,
@@ -1130,7 +1147,7 @@ function initializeEvents() {
 
   document.addEventListener("click", event => {
     const card = event.target.closest(".product-card");
-    if (card) openProduct(card.dataset.productId);
+    if (card && card.dataset.productId) openProduct(card.dataset.productId);
 
     const filter = event.target.closest("[data-filter][data-category]");
     if (filter) {
@@ -1162,7 +1179,7 @@ function initializeEvents() {
 
   document.addEventListener("keydown", event => {
     const card = event.target.closest(".product-card");
-    if (card && (event.key === "Enter" || event.key === " ")) {
+    if (card && card.dataset.productId && (event.key === "Enter" || event.key === " ")) {
       event.preventDefault();
       openProduct(card.dataset.productId);
     }

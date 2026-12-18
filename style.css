@@ -466,6 +466,92 @@ a {
   color: var(--silver);
 }
 
+.product-card-coming-soon {
+  cursor: default;
+}
+
+.product-card-coming-soon:hover {
+  transform: none;
+  border-color: var(--silver);
+}
+
+.product-card-visual.silver-coming-soon-visual {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  gap: 14px;
+  background:
+    radial-gradient(ellipse at 50% 12%, rgba(255,255,255,.82), transparent 35%),
+    linear-gradient(132deg, #30353a 0%, #aeb5bb 22%, #f5f7f8 39%, #737b83 54%, #d9dee2 72%, #34393e 100%);
+  color: #24292e;
+}
+
+.silver-coming-soon-visual::before {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background: linear-gradient(112deg, transparent 30%, rgba(255,255,255,.44) 48%, transparent 64%);
+  content: "";
+  transform: translateX(-120%);
+  animation: silver-coming-soon-shimmer 7s ease-in-out infinite;
+}
+
+.silver-coming-soon-visual > * {
+  position: relative;
+  z-index: 1;
+}
+
+.product-card-visual.silver-coming-soon-visual .silver-coming-soon-brand {
+  color: #fff;
+  font-family: "DM Sans", sans-serif !important;
+  font-size: 10px !important;
+  font-weight: 600;
+  letter-spacing: 4px !important;
+  opacity: 1 !important;
+  text-shadow: 0 1px 5px rgba(0,0,0,.65);
+}
+
+.silver-coming-soon-visual strong {
+  padding: 8px 14px;
+  border: 1px solid rgba(255,255,255,.8);
+  background: rgba(31,36,41,.75);
+  color: #f7f8f9;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(16px, 2vw, 21px);
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-align: center;
+}
+
+.product-card-visual.silver-coming-soon-visual small {
+  padding: 7px 10px;
+  border: 1px solid rgba(49,55,61,.38);
+  background: rgba(248,250,251,.9);
+  color: #30363c;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-align: center;
+}
+
+.coming-soon-label {
+  color: var(--silver);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+@keyframes silver-coming-soon-shimmer {
+  0%, 72% { transform: translateX(-120%); }
+  100% { transform: translateX(120%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .silver-coming-soon-visual::before {
+    animation: none;
+  }
+}
+
 .product-card-visual span, .product-visual span {
   font-family: "Playfair Display", serif;
   font-size: 46px;
