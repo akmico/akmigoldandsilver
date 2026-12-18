@@ -433,6 +433,39 @@ a {
     var(--surface-2);
 }
 
+.silver-rings-catalog {
+  margin-top: clamp(48px, 6vw, 78px);
+  padding-top: clamp(32px, 4vw, 48px);
+  border-top: 1px solid var(--border);
+}
+
+.silver-rings-heading {
+  margin-bottom: 30px;
+}
+
+.silver-rings-heading h3 {
+  margin: 12px 0;
+  color: var(--text);
+  font-family: "Playfair Display", serif;
+  font-size: clamp(28px, 3.5vw, 40px);
+  font-weight: 600;
+}
+
+.silver-rings-heading p {
+  max-width: 660px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.silver-ring-products .product-card:hover {
+  border-color: var(--silver);
+}
+
+.silver-ring-products .product-card-bottom {
+  color: var(--silver);
+}
+
 .product-card-visual span, .product-visual span {
   font-family: "Playfair Display", serif;
   font-size: 46px;

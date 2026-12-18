@@ -13,7 +13,8 @@ const CUSTOM_PRODUCT_TYPES = {
     { value: "anillo", label: "Anillo" }
   ],
   silver: [
-    { value: "cadena", label: "Cadena de plata ley 925" }
+    { value: "cadena", label: "Cadena de plata ley 925" },
+    { value: "anillo", label: "Anillo de plata ley 925 · referencia" }
   ]
 };
 
@@ -149,31 +150,78 @@ const products = [
     video: ""
   },
   {
-    id: "silver-chain-reference-01",
+    id: "silver-chain-01",
     line: "silver",
     category: "cadenas",
-    name: "Cadena SILVER · Referencia 01",
-    description: "Referencia visual para solicitar un diseño. AKMI no afirma fabricar esta cadena; características y disponibilidad se consultan.",
+    name: "Cadena tejido espiga redonda",
+    description: "Cadena de tejido espiga redonda en plata ley 925. Peso: 3.3 g. Medida: 40.5 cm.",
+    price: 85000,
+    material: "Plata ley 925",
+    finish: "No especificado",
+    options: "Tejido espiga redonda",
+    sizes: "40.5 cm",
+    weight: "3.3 g",
+    image: "assets/silver/cadena-tejido-espiga-redonda.jpeg",
+    images: [],
+    video: ""
+  },
+  {
+    id: "silver-chain-02",
+    line: "silver",
+    category: "cadenas",
+    name: "Cadena veneciana fina",
+    description: "Cadena veneciana fina en plata ley 925. Peso: 1.6 g. Medida: 50 cm.",
+    price: 55000,
+    material: "Plata ley 925",
+    finish: "No especificado",
+    options: "Tejido veneciano fino",
+    sizes: "50 cm",
+    weight: "1.6 g",
+    image: "assets/silver/cadena-veneciana-fina.jpeg",
+    images: [],
+    video: ""
+  },
+  {
+    id: "silver-ring-reference-01",
+    line: "silver",
+    category: "anillos",
+    name: "Anillo SILVER · Referencia 01",
+    description: "Referencia visual de un anillo para consultar en AKMI SILVER. Talla, características, precio y disponibilidad se confirman con AKMI; esta ficha no confirma existencia ni pedido.",
     price: null,
-    material: "Plata ley 925, según referencia seleccionada",
-    finish: "Por confirmar",
-    options: "Estilo de cadena por consultar",
-    sizes: "Largo por confirmar",
+    material: "Plata ley 925",
+    finish: "Por confirmar según referencia",
+    options: "Diseño y características por consultar",
+    sizes: "Talla por confirmar",
     image: "",
     images: [],
     video: ""
   },
   {
-    id: "silver-chain-reference-02",
+    id: "silver-ring-reference-02",
     line: "silver",
-    category: "cadenas",
-    name: "Cadena SILVER · Referencia 02",
-    description: "Referencia visual para solicitar un diseño. AKMI no afirma fabricar esta cadena; características y disponibilidad se consultan.",
+    category: "anillos",
+    name: "Anillo SILVER · Referencia 02",
+    description: "Referencia visual de un anillo para consultar en AKMI SILVER. Talla, características, precio y disponibilidad se confirman con AKMI; esta ficha no confirma existencia ni pedido.",
     price: null,
-    material: "Plata ley 925, según referencia seleccionada",
-    finish: "Por confirmar",
-    options: "Estilo de cadena por consultar",
-    sizes: "Largo por confirmar",
+    material: "Plata ley 925",
+    finish: "Por confirmar según referencia",
+    options: "Diseño y características por consultar",
+    sizes: "Talla por confirmar",
+    image: "",
+    images: [],
+    video: ""
+  },
+  {
+    id: "silver-ring-reference-03",
+    line: "silver",
+    category: "anillos",
+    name: "Anillo SILVER · Referencia 03",
+    description: "Referencia visual de un anillo para consultar en AKMI SILVER. Talla, características, precio y disponibilidad se confirman con AKMI; esta ficha no confirma existencia ni pedido.",
+    price: null,
+    material: "Plata ley 925",
+    finish: "Por confirmar según referencia",
+    options: "Diseño y características por consultar",
+    sizes: "Talla por confirmar",
     image: "",
     images: [],
     video: ""
@@ -283,23 +331,27 @@ function productVisual(product, detail) {
   </div>`;
 }
 
-function renderProducts(line, category) {
-  const container = line === "golden" ? $("#goldenProducts") : $("#silverProducts");
+function renderProducts(line, category, targetSelector) {
+  const defaultSelector = line === "golden" ? "#goldenProducts" : "#silverProducts";
+  const container = $(targetSelector || defaultSelector);
   if (!container) return;
   const filtered = products.filter(product =>
     product.line === line && (category === "all" || product.category === category)
   );
   container.innerHTML = filtered.map(product => {
     const itemKind = product.category === "anillos" ? "Anillo" : "Manilla";
+    const ariaNoun = line === "silver"
+      ? product.category === "anillos" ? "referencia de anillo" : "cadena"
+      : product.category === "anillos" ? "anillo" : "manilla";
     const itemLabel = line === "silver"
-      ? "Referencia de cadena · plata ley 925"
+      ? product.category === "anillos" ? "Referencia de anillo · plata ley 925" : "Cadena · plata ley 925"
       : product.visualLabel || `${itemKind} ${product.category === "anillos" ? "elaborado" : "elaborada"} por AKMI · oro laminado`;
     const actionLabel = line === "silver"
-      ? "Ver referencia ↗"
+      ? product.category === "anillos" ? "Ver anillo ↗" : "Ver cadena ↗"
       : product.category === "anillos" ? "Ver anillo ↗" : "Ver manilla ↗";
     return `
       <article class="product-card" data-product-id="${escapeHTML(product.id)}"
-        tabindex="0" role="button" aria-label="Ver ${line === "silver" ? "referencia" : product.category === "anillos" ? "anillo" : "manilla"} ${escapeHTML(product.name)}">
+        tabindex="0" role="button" aria-label="Ver ${ariaNoun} ${escapeHTML(product.name)}">
         ${productVisual(product, false)}
         <div class="product-card-info">
           <span class="product-category">${escapeHTML(itemLabel)}</span>
@@ -317,7 +369,8 @@ function renderProducts(line, category) {
 
 function renderAllProducts() {
   renderProducts("golden", "all");
-  renderProducts("silver", "all");
+  renderProducts("silver", "cadenas");
+  renderProducts("silver", "anillos", "#silverRingsProducts");
 }
 
 function openProduct(productId) {
@@ -327,10 +380,11 @@ function openProduct(productId) {
     return;
   }
   selectedProduct = product;
-  const isSilverReference = product.line === "silver";
-  $("#addToCart").hidden = isSilverReference;
-  $("#customizeCatalogProduct").hidden = isSilverReference;
-  $("#useAsReference").hidden = !isSilverReference;
+  const isSilverChainReference = product.line === "silver" &&
+    product.category === "cadenas" && (product.price === null || product.price === undefined);
+  $("#addToCart").hidden = isSilverChainReference;
+  $("#customizeCatalogProduct").hidden = isSilverChainReference;
+  $("#useAsReference").hidden = !isSilverChainReference;
   $("#productCustomization").hidden = true;
   $("#detailLine").textContent = lineName(product.line);
   $("#detailName").textContent = product.name;
@@ -349,7 +403,10 @@ function openProduct(productId) {
     ["Colección", lineName(product.line)],
     ["Material", product.material],
     ["Acabado", product.finish],
-    [product.line === "silver" ? "Estilo de cadena" : "Balines diamantados y dijes", product.options],
+    ...(product.weight ? [["Peso", product.weight]] : []),
+    [product.line === "silver"
+      ? product.category === "anillos" ? "Estilo de anillo" : "Estilo de cadena"
+      : "Balines diamantados y dijes", product.options],
     ["Medidas o tallas", product.sizes]
   ];
   $("#detailSpecs").innerHTML = specs.map(([label, value]) => `
@@ -384,7 +441,7 @@ function renderRequestProductTypes(collection) {
   $("#productTypeHint").textContent = collection === "golden"
     ? "GOLDEN utiliza exclusivamente balines diamantados; los dijes y las personalizaciones se confirman según cada diseño."
     : collection === "silver"
-      ? "SILVER muestra cadenas de plata ley 925 como referencias para solicitar."
+      ? "SILVER incluye cadenas y anillos de plata ley 925. Tallas, características y disponibilidad se confirman según cada diseño."
       : "Las opciones se mostrarán según la colección seleccionada.";
   chosenRequestDesign = "";
   clearGoldenCustomization();
@@ -543,8 +600,8 @@ function requestSummaryRows() {
     }
   }
   if (collection === "silver") {
-    details.push(`Preferencias de cadena: ${$("#silverStylePreference").value.trim() || "Por consultar"}`);
-    details.push(`Dije: ${$("#silverPendantPreference").value.trim() || "Sin preferencia indicada"}`);
+    details.push(`Preferencias del diseño SILVER: ${$("#silverStylePreference").value.trim() || "Por consultar"}`);
+    details.push(`Dije o complemento: ${$("#silverPendantPreference").value.trim() || "Sin preferencia indicada"}`);
   }
 
   return [
@@ -659,9 +716,9 @@ function prefillCustomRequest(productId) {
     choice.classList.toggle("selected", choice.querySelector(`input[value="${product.line}"]`) !== null);
   });
   renderRequestProductTypes(product.line);
-  const productType = product.line === "silver"
-    ? "cadena"
-    : product.category === "anillos" ? "anillo" : "manilla";
+  const productType = product.category === "anillos"
+    ? "anillo"
+    : product.line === "silver" ? "cadena" : "manilla";
   $("#requestProductType").value = productType;
   chosenRequestDesign = product.id;
   renderRequestDesigns();
@@ -677,7 +734,9 @@ function chooseReferenceForRequest(productId) {
 
 function customizeCatalogProduct(productId) {
   const product = products.find(item => item.id === productId);
-  if (product && product.line === "golden") prefillCustomRequest(productId);
+  if (product && (product.line === "golden" || product.line === "silver")) {
+    prefillCustomRequest(productId);
+  }
 }
 
 function renderSelectedMedia() {
@@ -772,10 +831,13 @@ function renderCart() {
     const product = products.find(entry => entry.id === item.productId);
     if (!product) return "";
     const customization = item.customization || {};
+    const detailsLabel = product.line === "golden"
+      ? "Balines diamantados/dijes"
+      : product.category === "anillos" ? "Detalles del anillo" : "Detalles de la cadena";
     const options = [
       customization.size && `Medida/talla: ${customization.size}`,
       customization.finish && `Acabado: ${customization.finish}`,
-      customization.details && `Balines diamantados/dijes: ${customization.details}`,
+      customization.details && `${detailsLabel}: ${customization.details}`,
       customization.notes && `Personalización: ${customization.notes}`
     ].filter(Boolean);
     return `<article class="cart-item" data-cart-index="${index}">
@@ -840,7 +902,7 @@ function getOrderSummary() {
       `  Precio: ${formatPrice(product.price)}`,
       `  Medidas/talla: ${customization.size || "Por confirmar"}`,
       `  Acabado: ${customization.finish || "Por confirmar"}`,
-      `  Personalización, balines diamantados o dijes: ${customization.details || "Ninguna indicada"}`,
+      `  Detalles o personalización: ${customization.details || "Ninguna indicada"}`,
       `  Notas: ${customization.notes || "Ninguna"}`
     );
   });
