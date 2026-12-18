@@ -1,0 +1,509 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101010">
+  <meta name="description" content="AKMI: joyería y accesorios. Descubre AKMI GOLDEN y AKMI SILVER.">
+  <title>AKMI | Joyería y accesorios</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <div class="announcement">
+    AKMI · DETALLES QUE HABLAN POR TI
+  </div>
+
+  <header class="header">
+    <a href="#inicio" class="logo">AKMI<span>.</span></a>
+
+    <nav class="nav" id="nav">
+      <a href="#inicio">Inicio</a>
+      <a href="#golden">AKMI GOLDEN</a>
+      <a href="#silver">AKMI SILVER</a>
+      <a href="#custom-order">Personaliza</a>
+      <a href="#nosotros">Nosotros</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-button" id="themeButton" aria-label="Cambiar tema" title="Cambiar tema">
+        ☼
+      </button>
+
+      <button class="cart-button" id="openCart" type="button" aria-label="Abrir carrito">
+        Carrito <span id="cartCount">0</span>
+      </button>
+
+      <button class="button button-primary contact-button" id="contactWhatsApp" type="button">
+        Contactar
+      </button>
+
+      <button class="menu-button" id="menuButton" aria-label="Abrir menú">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-content">
+        <span class="eyebrow">JOYERÍA · ESTILO · PERSONALIDAD</span>
+        <h1>Tu estilo.<br><span>Tu esencia.</span></h1>
+        <p>
+          Descubre piezas que acompañan tu personalidad.
+          Dos colecciones, una misma esencia.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#colecciones" class="button button-primary">Explorar colección</a>
+          <a href="#nosotros" class="button button-outline">Conocer AKMI</a>
+        </div>
+      </div>
+
+      <div class="hero-decoration hero-logo">
+        <img src="assets/akmi-logo.png" alt="Logo oficial de AKMI">
+        <span class="logo-fallback" hidden>AKMI</span>
+      </div>
+    </section>
+
+    <section class="collections section" id="colecciones">
+      <div class="section-heading">
+        <span class="eyebrow">NUESTRAS LÍNEAS</span>
+        <h2>Dos formas de expresar tu estilo</h2>
+        <p>Encuentra la colección que va contigo.</p>
+      </div>
+
+      <div class="collection-grid">
+        <a class="collection-card golden-card" href="#golden">
+          <div class="collection-symbol">✦</div>
+          <span>ORO LAMINADO</span>
+          <h3>AKMI GOLDEN</h3>
+          <p>Manillas y anillos de oro laminado elaborados por AKMI.</p>
+          <span class="collection-link">Explorar GOLDEN →</span>
+        </a>
+
+        <a class="collection-card silver-card" href="#silver">
+          <div class="collection-symbol">◇</div>
+          <span>PLATA LEY 925</span>
+          <h3>AKMI SILVER</h3>
+          <p>Referencias de cadenas en plata ley 925 para solicitar.</p>
+          <span class="collection-link">Explorar SILVER →</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="products-section section" id="golden">
+      <div class="section-heading section-heading-row">
+        <div>
+          <span class="eyebrow golden-text">MANILLAS Y ANILLOS · ORO LAMINADO</span>
+          <h2>AKMI GOLDEN</h2>
+          <p>Manillas y anillos elaborados por AKMI con balines diamantados. Dijes, acabados, medidas y disponibilidad se confirman al solicitar.</p>
+        </div>
+        <span class="line-tag golden-tag">GOLDEN COLLECTION</span>
+      </div>
+
+      <div class="category-chips" aria-label="Filtrar catálogo AKMI GOLDEN">
+        <button class="chip active" data-filter="golden" data-category="all">Todos</button>
+        <button class="chip" data-filter="golden" data-category="manillas">Manillas</button>
+        <button class="chip" data-filter="golden" data-category="anillos">Anillos</button>
+      </div>
+
+      <div class="product-grid" id="goldenProducts"></div>
+    </section>
+
+    <section class="products-section section" id="silver">
+      <div class="section-heading section-heading-row">
+        <div>
+          <span class="eyebrow silver-text">CADENAS · PLATA LEY 925</span>
+          <h2>AKMI SILVER</h2>
+          <p>Referencias visuales para elegir cadenas que deseas solicitar. No afirmamos fabricarlas directamente.</p>
+        </div>
+        <span class="line-tag silver-tag">REFERENCIAS DE DISEÑO</span>
+      </div>
+
+      <div class="product-grid" id="silverProducts"></div>
+    </section>
+
+    <section class="custom-order-section section" id="custom-order">
+      <div class="custom-order-heading">
+        <span class="eyebrow">DISEÑADO A TU MANERA</span>
+        <h2>PIDE TU PRODUCTO AKMI PERSONALIZADO</h2>
+        <p>Cuéntanos qué buscas. Revisaremos contigo el diseño, las medidas, el precio y la disponibilidad antes de confirmar cualquier pedido.</p>
+      </div>
+
+      <form class="custom-wizard" id="customRequestForm" novalidate>
+        <ol class="wizard-progress" aria-label="Pasos de la solicitud">
+          <li class="active" data-progress-step="1"><span>1</span><small>Colección</small></li>
+          <li data-progress-step="2"><span>2</span><small>Producto</small></li>
+          <li data-progress-step="3"><span>3</span><small>Diseño</small></li>
+          <li data-progress-step="4"><span>4</span><small>Medidas</small></li>
+          <li data-progress-step="5"><span>5</span><small>Detalles</small></li>
+          <li data-progress-step="6"><span>6</span><small>Información</small></li>
+          <li data-progress-step="7"><span>7</span><small>Resumen</small></li>
+        </ol>
+
+        <div class="wizard-step" data-wizard-step="1">
+          <span class="eyebrow">PASO 1 DE 7</span>
+          <h3>¿Qué colección te interesa?</h3>
+          <div class="collection-choice-grid">
+            <label class="metal-choice">
+              <input type="radio" name="requestCollection" value="golden">
+              <span><strong>AKMI GOLDEN</strong><small>Manillas y anillos en oro laminado</small></span>
+            </label>
+            <label class="metal-choice">
+              <input type="radio" name="requestCollection" value="silver">
+              <span><strong>AKMI SILVER</strong><small>Cadenas de plata ley 925</small></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="wizard-step" data-wizard-step="2" hidden>
+          <span class="eyebrow">PASO 2 DE 7</span>
+          <h3>Elige el tipo de producto</h3>
+          <label class="wizard-label" for="requestProductType">Producto</label>
+          <select id="requestProductType" required disabled>
+            <option value="">Primero elige una colección</option>
+          </select>
+          <p class="wizard-hint" id="productTypeHint">Las opciones se mostrarán según la colección seleccionada.</p>
+        </div>
+
+        <div class="wizard-step" data-wizard-step="3" hidden>
+          <span class="eyebrow">PASO 3 DE 7</span>
+          <h3>Elige un diseño de referencia</h3>
+          <p class="wizard-hint">Las fotos que faltan se podrán añadir editando el catálogo. Las referencias no garantizan disponibilidad.</p>
+          <div class="design-choice-grid" id="requestDesigns"></div>
+          <label class="wizard-label" for="requestDesignDescription">Describe el diseño que tienes en mente</label>
+          <textarea id="requestDesignDescription" rows="3" placeholder="Puedes explicar un diseño propio o indicar qué te gustaría cambiar."></textarea>
+        </div>
+
+        <div class="wizard-step" data-wizard-step="4" hidden>
+          <span class="eyebrow">PASO 4 DE 7</span>
+          <h3>¿Qué medida necesitas?</h3>
+          <p class="wizard-hint">Las opciones son referenciales; la medida y su disponibilidad se confirmarán por WhatsApp.</p>
+          <label class="wizard-label" for="requestSize">Medida</label>
+          <select id="requestSize" required>
+            <option value="">Selecciona una opción</option>
+            <option value="Pequeña (referencial)">Pequeña (referencial)</option>
+            <option value="Mediana (referencial)">Mediana (referencial)</option>
+            <option value="Grande (referencial)">Grande (referencial)</option>
+            <option value="custom">Escribir una medida personalizada</option>
+            <option value="unknown">No conozco mi medida</option>
+          </select>
+          <div class="conditional-field" id="customSizeField" hidden>
+            <label class="wizard-label" for="requestCustomSize">Escribe tu medida y la unidad</label>
+            <input id="requestCustomSize" type="text" maxlength="120" placeholder="Ej. medida y unidad, según lo que conoces">
+          </div>
+          <div class="conditional-field" id="unknownSizeField" hidden>
+            <label class="wizard-label" for="requestUnknownSize">Cuéntanos qué necesitas para ayudarte a elegir</label>
+            <textarea id="requestUnknownSize" rows="3" maxlength="500" placeholder="Describe tu duda o cómo podemos orientarte."></textarea>
+          </div>
+        </div>
+
+        <div class="wizard-step" data-wizard-step="5" hidden>
+          <span class="eyebrow">PASO 5 DE 7</span>
+          <h3>Personaliza los detalles</h3>
+          <div id="goldenCustomizationFields" class="customization-fields" hidden>
+            <fieldset>
+              <legend id="goldenOptionLegend">Opciones para tu producto</legend>
+              <p class="wizard-hint">Marca lo que deseas solicitar. Estas opciones no confirman disponibilidad: cada combinación se verifica para el diseño elegido.</p>
+              <div id="goldenOptionChoices" class="golden-option-choices"></div>
+              <div class="conditional-field" id="goldenPendantField" hidden>
+                <label class="wizard-label" for="requestPendant">Dijes que quieres agregar o retirar (opcional)</label>
+                <input id="requestPendant" type="text" maxlength="200" placeholder="Describe el dije o los cambios que prefieres">
+              </div>
+              <div class="conditional-field" id="goldenCombinationField" hidden>
+                <label class="wizard-label" for="requestCombination">Describe la combinación de balines diamantados y dijes</label>
+                <input id="requestCombination" type="text" maxlength="240" placeholder="Indica los elementos que quieres combinar">
+              </div>
+              <label class="wizard-label" for="requestFinish">Acabado o preferencia adicional</label>
+              <input id="requestFinish" type="text" maxlength="200" placeholder="Acabado o combinación por consultar">
+            </fieldset>
+          </div>
+          <div id="silverCustomizationFields" class="customization-fields" hidden>
+            <fieldset>
+              <legend>Preferencias para la cadena</legend>
+              <label class="wizard-label" for="silverStylePreference">Estilo o detalles que quieres consultar</label>
+              <textarea id="silverStylePreference" rows="3" maxlength="500" placeholder="Describe la referencia o preferencia. Características por confirmar."></textarea>
+              <label class="wizard-label" for="silverPendantPreference">¿Deseas consultar por un dije?</label>
+              <input id="silverPendantPreference" type="text" maxlength="160" placeholder="Opcional; disponibilidad por confirmar">
+            </fieldset>
+          </div>
+          <label class="wizard-label" for="requestSpecialDetails">Detalles especiales</label>
+          <textarea id="requestSpecialDetails" rows="3" maxlength="500" placeholder="Indica cualquier otro detalle para consultar."></textarea>
+        </div>
+
+        <div class="wizard-step" data-wizard-step="6" hidden>
+          <span class="eyebrow">PASO 6 DE 7</span>
+          <h3>Información adicional</h3>
+          <label class="wizard-label" for="requestQuantity">Cantidad solicitada</label>
+          <input id="requestQuantity" type="number" min="1" max="20" value="1" required>
+          <label class="wizard-label" for="requestObservations">Observaciones o preferencias especiales</label>
+          <textarea id="requestObservations" rows="3" maxlength="800" placeholder="Agrega cualquier información que debamos tener en cuenta."></textarea>
+        </div>
+
+        <div class="wizard-step" data-wizard-step="7" hidden>
+          <span class="eyebrow">PASO 7 DE 7</span>
+          <h3>Revisa tu solicitud</h3>
+          <div class="request-summary" id="requestSummary" aria-live="polite"></div>
+          <p class="wizard-hint">Esta solicitud no confirma una compra. Precio, disponibilidad, medidas y condiciones se confirmarán por WhatsApp.</p>
+          <button class="button request-submit" id="sendCustomRequest" type="button">Enviar solicitud por WhatsApp</button>
+        </div>
+
+        <p class="wizard-error" id="wizardError" role="alert" hidden></p>
+        <div class="wizard-controls">
+          <button class="button button-outline" id="previousWizardStep" type="button" hidden>Volver</button>
+          <button class="button custom-next-button" id="nextWizardStep" type="button">Continuar</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="about-section section" id="nosotros">
+      <div class="about-mark">A.</div>
+      <div class="about-content">
+        <span class="eyebrow">SOBRE AKMI</span>
+        <h2>La esencia está en los detalles.</h2>
+        <p>
+          AKMI reúne dos líneas con roles distintos:
+          GOLDEN presenta manillas y anillos de oro laminado elaborados por AKMI,
+          y SILVER muestra referencias de cadenas en plata ley 925 para solicitar.
+        </p>
+        <p>
+          Queremos que encuentres piezas que puedas elegir,
+          combinar y personalizar según tu estilo.
+        </p>
+      </div>
+    </section>
+
+    <section class="social-section">
+      <span class="eyebrow">SÍGUENOS</span>
+      <h2>Conoce más de AKMI</h2>
+      <p>Descubre novedades, productos y contenido en nuestras redes.</p>
+
+      <a class="button button-primary" href="https://www.tiktok.com/@akmi.silver" target="_blank" rel="noopener noreferrer">
+        TikTok AKMI SILVER ↗
+      </a>
+      <a class="button button-outline" id="goldenTikTokLink" href="#" target="_blank" rel="noopener noreferrer" hidden>
+        TikTok AKMI GOLDEN ↗
+      </a>
+
+      <p class="social-note" id="goldenTikTokNote">La cuenta de AKMI GOLDEN se añadirá próximamente.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <div>
+        <a href="#inicio" class="logo footer-logo">AKMI<span>.</span></a>
+        <p>Dos colecciones. Una misma esencia.</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="#golden">AKMI GOLDEN</a>
+        <a href="#silver">AKMI SILVER</a>
+        <button data-legal="privacy">Política de privacidad</button>
+        <button data-legal="cookies">Política de cookies</button>
+        <button data-legal="terms">Términos y condiciones</button>
+        <button data-legal="changes">Cambios y garantías</button>
+        <button id="openCookieSettings">Configurar cookies</button>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <span id="currentYear"></span> AKMI. Todos los derechos reservados.</span>
+      <span>GOLDEN · SILVER</span>
+    </div>
+  </footer>
+
+  <!-- VISTA DETALLADA DEL PRODUCTO -->
+  <div class="modal-overlay" id="productModal" aria-hidden="true">
+    <div class="product-view">
+      <button class="close-button" data-close="productModal" aria-label="Cerrar">×</button>
+
+      <div class="product-view-media">
+        <div class="product-visual" id="detailVisual" aria-label="Fotografías del producto">
+          <span>AKMI</span>
+          <small>Fotografía real pendiente</small>
+        </div>
+        <div class="media-navigation" id="detailMediaNavigation" hidden>
+          <button type="button" id="previousMedia" aria-label="Fotografía anterior">‹</button>
+          <div class="media-dots" id="detailMediaDots"></div>
+          <button type="button" id="nextMedia" aria-label="Fotografía siguiente">›</button>
+        </div>
+      </div>
+
+      <div class="product-view-info">
+        <span class="eyebrow" id="detailLine">COLECCIÓN AKMI</span>
+        <h2 id="detailName">Nombre del producto</h2>
+        <p class="detail-price" id="detailPrice">Consultar precio</p>
+        <p id="detailDescription" class="detail-description"></p>
+
+        <div class="specifications">
+          <h3>Especificaciones</h3>
+          <div id="detailSpecs"></div>
+        </div>
+
+        <div class="customization" id="productCustomization">
+          <h3>Personaliza tu producto</h3>
+
+          <label for="sizeOption">Talla o medida</label>
+          <select id="sizeOption">
+            <option value="">Seleccionar medida</option>
+            <option>Pequeña</option>
+            <option>Mediana</option>
+            <option>Grande</option>
+            <option>Medida personalizada</option>
+            <option>No aplica</option>
+          </select>
+
+          <label for="finishOption">Acabado o diseño</label>
+          <select id="finishOption">
+            <option value="">Seleccionar acabado</option>
+            <option>Diamantado</option>
+            <option>Diseño clásico</option>
+            <option>Otro / consultar</option>
+            <option>No aplica</option>
+          </select>
+
+          <label for="beadOption">Balines diamantados, dijes o detalles</label>
+          <input id="beadOption" type="text" placeholder="Ej. balines diamantados, dije corazón...">
+
+          <label for="customNotes">Otras indicaciones</label>
+          <textarea id="customNotes" rows="3" placeholder="Cuéntanos cómo quieres tu producto..."></textarea>
+
+          <label for="productQuantity">Cantidad</label>
+          <input id="productQuantity" type="number" min="1" max="20" value="1">
+        </div>
+
+        <button class="button button-primary full-button" id="addToCart" type="button">
+          Agregar al carrito
+        </button>
+        <button class="button button-outline full-button" id="customizeCatalogProduct" type="button" hidden>
+          Personalizar este diseño
+        </button>
+        <button class="button button-primary full-button" id="useAsReference" type="button" hidden>
+          Elegir como referencia personalizada
+        </button>
+
+        <p class="small-note">
+          La personalización y disponibilidad se confirmarán antes de formalizar el pedido.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARRITO -->
+  <div class="modal-overlay" id="cartModal" aria-hidden="true">
+    <div class="cart-panel">
+      <div class="panel-heading">
+        <div>
+          <span class="eyebrow">TUS SELECCIONES</span>
+          <h2>Mi carrito</h2>
+        </div>
+        <button class="close-button" data-close="cartModal">×</button>
+      </div>
+
+      <div id="cartItems" class="cart-items">
+        <p class="empty-cart">Tu carrito está vacío.</p>
+      </div>
+
+      <div class="cart-footer">
+        <label class="order-notes-label" for="orderNotes">Notas para tu pedido</label>
+        <textarea id="orderNotes" rows="3" placeholder="Indicaciones generales para tu pedido..."></textarea>
+        <div class="cart-total-row">
+          <span>Total</span>
+          <strong id="cartTotal">Por confirmar</strong>
+        </div>
+
+        <p class="small-note">
+          Los precios se confirmarán según el producto y su personalización.
+        </p>
+
+        <button class="button button-primary full-button" id="copyOrder" type="button">
+          Copiar resumen del pedido
+        </button>
+
+        <button class="button button-primary full-button" id="sendOrderWhatsApp" type="button">
+          Enviar pedido por WhatsApp
+        </button>
+
+        <button class="button button-outline full-button" id="clearCart" type="button">
+          Vaciar carrito
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- VENTANAS LEGALES -->
+  <div class="modal-overlay" id="legalModal" aria-hidden="true">
+    <div class="legal-panel">
+      <button class="close-button" data-close="legalModal">×</button>
+      <div id="legalContent"></div>
+    </div>
+  </div>
+
+  <!-- AVISO DE COOKIES -->
+  <div class="cookie-banner" id="cookieBanner" hidden>
+    <div>
+      <strong>Tu privacidad importa.</strong>
+      <p>
+        Utilizamos almacenamiento local para recordar tus preferencias
+        y conservar tu carrito en este dispositivo.
+        Consulta nuestra <button data-legal="cookies">política de cookies</button>.
+      </p>
+    </div>
+
+    <div class="cookie-actions">
+      <button class="button button-outline" id="rejectCookies">Rechazar opcionales</button>
+      <button class="button button-outline" id="configureCookies">Configurar</button>
+      <button class="button button-primary" id="acceptCookies">Aceptar todas</button>
+    </div>
+  </div>
+
+  <!-- CONFIGURACIÓN DE COOKIES -->
+  <div class="modal-overlay" id="cookieModal" aria-hidden="true">
+    <div class="cookie-panel">
+      <button class="close-button" data-close="cookieModal">×</button>
+      <span class="eyebrow">PRIVACIDAD</span>
+      <h2>Preferencias de cookies</h2>
+
+      <p>
+        Puedes elegir qué categorías opcionales permites. Esta versión no instala cookies tradicionales:
+        las preferencias, el tema y el carrito se guardan en el almacenamiento local (localStorage) de este navegador.
+        El almacenamiento necesario para las funciones básicas no se puede desactivar.
+      </p>
+
+      <div class="cookie-option">
+        <div>
+          <strong>Necesarias</strong>
+          <p>Almacenamiento local para recordar el carrito, el tema y estas preferencias.</p>
+        </div>
+        <span class="always-on">Siempre activas</span>
+      </div>
+
+      <div class="cookie-option">
+        <div>
+          <strong>Analíticas</strong>
+          <p>Se usarían para conocer el uso general de la página.</p>
+        </div>
+        <input type="checkbox" id="analyticsCookies">
+      </div>
+
+      <div class="cookie-option">
+        <div>
+          <strong>Marketing</strong>
+          <p>Se usarían para campañas publicitarias o medición de anuncios.</p>
+        </div>
+        <input type="checkbox" id="marketingCookies">
+      </div>
+
+      <button class="button button-primary full-button" id="saveCookieSettings">
+        Guardar preferencias
+      </button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
